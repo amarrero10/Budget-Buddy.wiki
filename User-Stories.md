@@ -35,4 +35,3 @@
 ## Security and Privacy
 * As an authenticated user, I want assurance that my sensitive financial data is protected.
 * As an authenticated user, I want the ability to change my password and update my account information.
-* As an authenticated user, I want the option to recover my account in case of password loss.
