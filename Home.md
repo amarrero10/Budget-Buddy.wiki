@@ -8,4 +8,4 @@ Welcome to the Budget-Buddy wiki!
 
 [Front End Routes](https://github.com/amarrero10/Budget-Buddy/wiki/Front-End-Routes)
 
-[User Stories](https://github.com/LukeConnors/PledgePalooza/wiki/User-Stories)
+[User Stories](https://github.com/amarrero10/Budget-Buddy/wiki/User-Stories)
