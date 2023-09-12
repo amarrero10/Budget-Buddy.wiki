@@ -4,7 +4,7 @@ Welcome to the Budget-Buddy wiki!
 
 [Wire Frame](https://github.com/amarrero10/Budget-Buddy/wiki/Wire-Frame)
 
-[Backend API Documentation](https://github.com/LukeConnors/PledgePalooza/wiki/Backend-API-Documentation)
+[Backend API Documentation](https://github.com/amarrero10/Budget-Buddy/wiki/Backend-API-Documentation)
 
 [Front End Routes](https://github.com/LukeConnors/PledgePalooza/wiki/Front-End-Routes)
 
