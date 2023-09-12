@@ -1,6 +1,6 @@
 Welcome to the Budget-Buddy wiki!
 
-[Database Schema](https://github.com/LukeConnors/flaskGroupProject/wiki/Database-Schema)
+[Database Schema](https://github.com/amarrero10/Budget-Buddy/wiki/Database-Schema)
 
 [Backend API Documentation](https://github.com/LukeConnors/PledgePalooza/wiki/Backend-API-Documentation)
 
