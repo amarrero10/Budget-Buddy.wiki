@@ -1,6 +1,9 @@
 Welcome to the Budget-Buddy wiki!
 
-[Database Schema] (https://dbdiagram.io/d/64de631002bd1c4a5ef5f002)
-[Backend API Documentation] (#)
-[Front End Routes] (#)
-[User Stories] (#)
+[Database Schema](https://github.com/LukeConnors/flaskGroupProject/wiki/Database-Schema)
+
+[Backend API Documentation](https://github.com/LukeConnors/PledgePalooza/wiki/Backend-API-Documentation)
+
+[Front End Routes](https://github.com/LukeConnors/PledgePalooza/wiki/Front-End-Routes)
+
+[User Stories](https://github.com/LukeConnors/PledgePalooza/wiki/User-Stories)
