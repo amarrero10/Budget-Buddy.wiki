@@ -6,6 +6,6 @@ Welcome to the Budget-Buddy wiki!
 
 [Backend API Documentation](https://github.com/amarrero10/Budget-Buddy/wiki/Backend-API-Documentation)
 
-[Front End Routes](https://github.com/LukeConnors/PledgePalooza/wiki/Front-End-Routes)
+[Front End Routes](https://github.com/amarrero10/Budget-Buddy/wiki/Front-End-Routes)
 
 [User Stories](https://github.com/LukeConnors/PledgePalooza/wiki/User-Stories)
