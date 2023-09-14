@@ -577,7 +577,7 @@
     - **Content-Type:** `application/json`
   - **Body:**
 
- ```json
+    ```json
     {
       "budget": {
         "id": 1,
