@@ -227,6 +227,31 @@
     }
     ```
 
+- **Error Response:**
+  - **Status Code:** 404
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "error": "Not Found",
+      "message": "No personal finance tools found for the user."
+    }
+    ```
+
+  - **Status Code:** 401
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "error": "Unauthorized",
+      "message": "Authentication failed."
+    }
+    ```
+
 ## Retrieve a list of bills
 
 **Description:** Retrieve a list of bills for a user.
@@ -260,6 +285,31 @@
           "updated_at": "2023-09-10 10:00:00"
         }
       ]
+    }
+    ```
+
+- **Error Response:**
+  - **Status Code:** 404
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "error": "Not Found",
+      "message": "No bills found for the user."
+    }
+    ```
+
+  - **Status Code:** 401
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "error": "Unauthorized",
+      "message": "Authentication failed."
     }
     ```
 
@@ -311,6 +361,31 @@
     }
     ```
 
+- **Error Response:**
+  - **Status Code:** 400
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "error": "Bad Request",
+      "message": "Invalid request data."
+    }
+    ```
+
+  - **Status Code:** 401
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "error": "Unauthorized",
+      "message": "Authentication failed."
+    }
+    ```
+
 ## Retrieve a specific bill
 
 **Description:** Retrieve a specific bill by its ID.
@@ -344,8 +419,117 @@
       }
     }
     ```
-* `PUT /api/dashboard/tools/bills/:billId` - Update a specific bill
-* `DELETE /api/dashboard/tools/bills/:billId` - Delete a specific bill
+
+- **Error Response:**
+  - **Status Code:** 404
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "error": "Not Found",
+      "message": "The specified bill does not exist."
+    }
+    ```
+
+  - **Status Code:** 401
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "error": "Unauthorized",
+      "message": "Authentication failed."
+    }
+    ```
+
+## Update a specific bill
+
+**Description:** Update a specific bill.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** PUT
+  - **URL:** `/api/dashboard/tools/bills/:billId`
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "billName": "Updated Electricity Bill",
+      "paymentLink": "https://example.com/pay/update",
+      "dueDate": "2023-10-15",
+      "billAmount": 120,
+      "categoryId": 3,
+      "budgetId": 2
+    }
+    ```
+
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "bill": {
+        "id": 1,
+        "userId": 1,
+        "billName": "Updated Electricity Bill",
+        "paymentLink": "https://example.com/pay/update",
+        "dueDate": "2023-10-15",
+        "billAmount": 120,
+        "categoryId": 3,
+        "budgetId": 2,
+        "created_at": "2023-09-10 10:00:00",
+        "updated_at": "2023-09-15 14:30:00"
+      }
+    }
+    ```
+
+## Delete a specific bill
+
+**Description:** Delete a specific bill.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** DELETE
+  - **URL:** `/api/dashboard/tools/bills/:billId`
+
+- **Successful Response:**
+  - **Status Code:** 204
+
+- **Error Response:**
+
+  - **Status Code:** 404
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "error": "Not Found",
+      "message": "The specified bill does not exist."
+    }
+    ```
+
+  - **Status Code:** 401
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "error": "Unauthorized",
+      "message": "Authentication failed."
+    }
+    ```
 
 ### Budget
 * `GET /api/dashboard/tools/budget` - Retrieve the user's budget
