@@ -1,6 +1,7 @@
 
 
 ## Landing/Home Page
+* As a site visitor, I want to see a landing page explaining what Budget Buddy is as well as a log in button and a sign up button
 * As a site visitor, I want to see a login screen to access sensitive information.
 * As a site visitor, I want the option to sign up if I don't have an account.
 
