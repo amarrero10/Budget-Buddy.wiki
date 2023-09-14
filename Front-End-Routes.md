@@ -1,6 +1,7 @@
 
 ## Landing/Home Page
-* `/` - Landing page with login screen
+* `/` - Landing page with description of Budget Buddy
+* `/login` - Log in page
 * `/signup` - Sign up page
 
 ## Authentication
