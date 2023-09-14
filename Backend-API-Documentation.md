@@ -1,7 +1,160 @@
-## Authentication
-* `POST /api/login` - Log in a user
-* `POST /api/signup` - Create a new user account
-* `POST /api/logout` - Log out a user
+## USER AUTHENTICATION/AUTHORIZATION
+
+### Get all users
+
+**Description:** Returns information about all users in a dictionary.
+
+- **Require Authentication:** No
+
+- **Request:**
+  - **Method:** GET
+  - **URL:** `/users/`
+  - **Body:** None
+
+- **Successful Response when there is a logged-in user:**
+  - **Status Code:** 200
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "users": [
+        {
+          "id": 1,
+          "firstName": "John",
+          "lastName": "Smith",
+          "email": "john.smith@gmail.com",
+          "username": "JohnSmith"
+        }
+      ]
+    }
+    ```
+
+### Log In a User
+
+**Description:** Logs in a current user with valid credentials and returns the current user's information.
+
+- **Require Authentication:** No
+
+- **Request:**
+  - **Method:** POST
+  - **URL:** `/api/login`
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "email": "john.smith@gmail.com",
+      "password": "secret password"
+    }
+    ```
+
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "user": {
+        "id": 1,
+        "firstName": "John",
+        "lastName": "Smith",
+        "email": "john.smith@gmail.com",
+        "username": "JohnSmith"
+      }
+    }
+    ```
+
+- **Error Response: All errors**
+  - **Status Code:** 401
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "errors": "Invalid email or password"
+    }
+    ```
+
+### Sign Up a User
+
+**Description:** Creates a new user, logs them in as the current user, and returns the current user's information.
+
+- **Require Authentication:** No
+
+- **Request:**
+  - **Method:** POST
+  - **URL:** `/api/signup`
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "firstName": "John",
+      "lastName": "Smith",
+      "email": "john.smith@gmail.com",
+      "username": "JohnSmith",
+      "password": "secret password"
+    }
+    ```
+
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "user": {
+        "id": 1,
+        "firstName": "John",
+        "lastName": "Smith",
+        "email": "john.smith@gmail.com",
+        "username": "JohnSmith"
+      }
+    }
+    ```
+
+- **Error Response: All errors**
+  - **Status Code:** 401
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "errors": "Invalid user data"
+    }
+    ```
+
+### Log Out a User
+
+**Description:** Logs out a user.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** POST
+  - **URL:** `/api/logout`
+
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "message": "User logged out successfully"
+    }
+    ```
 
 ## Personal Finance Tools
 * `GET /api/dashboard/tools` - Retrieve the list of available personal finance tools
