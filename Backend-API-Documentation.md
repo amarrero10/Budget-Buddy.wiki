@@ -532,26 +532,1017 @@
     ```
 
 ### Budget
-* `GET /api/dashboard/tools/budget` - Retrieve the user's budget
-* `POST /api/dashboard/tools/budget/category` - Create a new budget category
-* `PUT /api/dashboard/tools/budget/category/:categoryId` - Update a specific budget category
-* `DELETE /api/dashboard/tools/budget/category/:categoryId` - Delete a specific budget category
+### Retrieve the user's budget
+
+**Description:** Retrieve the user's budget.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** GET
+  - **URL:** `/api/dashboard/tools/budget`
+  - **Body:** None
+
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "budget": {
+        "id": 1,
+        "userId": 1,
+        "budgetAmount": 2000,
+        "resetDate": "2023-10-01",
+        "created_at": "2023-09-11 12:00:00",
+        "updated_at": "2023-09-11 12:00:00"
+      }
+    }
+    ```
+
+- **Error Response:**
+  - **Status Code:** 404
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "error": "Not Found",
+      "message": "Budget not found for the user."
+    }
+    ```
+
+  - **Status Code:** 401
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "error": "Unauthorized",
+      "message": "Authentication failed."
+    }
+    ```
+
+### Create a new budget category
+
+**Description:** Create a new budget category.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** POST
+  - **URL:** `/api/dashboard/tools/budget/category`
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "userId": 1,
+      "categoryName": "Groceries"
+    }
+    ```
+
+- **Successful Response:**
+  - **Status Code:** 201
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "budgetCategory": {
+        "id": 1,
+        "userId": 1,
+        "categoryName": "Groceries",
+        "created_at": "2023-09-14 11:00:00",
+        "updated_at": "2023-09-14 11:00:00"
+      }
+    }
+    ```
+
+- **Error Response:**
+  - **Status Code:** 400
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "error": "Bad Request",
+      "message": "Invalid request data."
+    }
+    ```
+
+  - **Status Code:** 401
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "error": "Unauthorized",
+      "message": "Authentication failed."
+    }
+    ```
+
+### Update a specific budget category
+
+**Description:** Update a specific budget category.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** PUT
+  - **URL:** `/api/dashboard/tools/budget/category/:categoryId`
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "categoryName": "Updated Groceries"
+    }
+    ```
+
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "budgetCategory": {
+        "id": 1,
+        "userId": 1,
+        "categoryName": "Updated Groceries",
+        "created_at": "2023-09-14 11:00:00",
+        "updated_at": "2023-09-15 14:30:00"
+      }
+    }
+    ```
+
+- **Error Response:**
+  - **Status Code:** 400
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "error": "Bad Request",
+      "message": "Invalid request data."
+    }
+    ```
+
+  - **Status Code:** 401
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "error": "Unauthorized",
+      "message": "Authentication failed."
+    }
+    ```
+
+  - **Status Code:** 404
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "error": "Not Found",
+      "message": "Budget category not found."
+    }
+    ```
+
+### Delete a specific budget category
+
+**Description:** Delete a specific budget category.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** DELETE
+  - **URL:** `/api/dashboard/tools/budget/category/:categoryId`
+
+- **Successful Response:**
+  - **Status Code:** 204
+
+- **Error Response:**
+  - **Status Code:** 401
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Unauthorized",
+        "message": "Authentication failed."
+      }
+      ```
+
+  - **Status Code:** 404
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Not Found",
+        "message": "Budget category not found."
+      }
+      ```
+
 
 ### Savings Goals
-* `GET /api/dashboard/tools/savings-goals` - Retrieve a list of savings goals
-* `POST /api/dashboard/tools/savings-goals` - Create a new savings goal
-* `GET /api/dashboard/tools/savings-goals/:goalId` - Retrieve a specific savings goal
-* `PUT /api/dashboard/tools/savings-goals/:goalId` - Update a specific savings goal
-* `DELETE /api/dashboard/tools/savings-goals/:goalId` - Delete a specific savings goal
+### Retrieve a list of savings goals
+
+**Description:** Retrieve a list of savings goals.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** GET
+  - **URL:** `/api/dashboard/tools/savings-goals`
+  - **Body:** None
+
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "savingsGoals": [
+        {
+          "id": 1,
+          "userId": 1,
+          "goalName": "Vacation Fund",
+          "targetAmount": 5000,
+          "currentAmount": 2500,
+          "status": "In Progress",
+          "created_at": "2023-09-13 09:00:00",
+          "updated_at": "2023-09-13 09:00:00"
+        }
+      ]
+    }
+    ```
+
+- **Error Response:**
+  - **Status Code:** 404
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Not Found",
+        "message": "No savings goals found for the user."
+      }
+      ```
+
+  - **Status Code:** 401
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Unauthorized",
+        "message": "Authentication failed."
+      }
+      ```
+
+### Create a new savings goal
+
+**Description:** Create a new savings goal.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** POST
+  - **URL:** `/api/dashboard/tools/savings-goals`
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "userId": 1,
+      "goalName": "Vacation Fund",
+      "targetAmount": 5000,
+      "currentAmount": 2500,
+      "status": "In Progress"
+    }
+    ```
+
+- **Successful Response:**
+  - **Status Code:** 201
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "savingsGoal": {
+        "id": 2,
+        "userId": 1,
+        "goalName": "Vacation Fund",
+        "targetAmount": 5000,
+        "currentAmount": 2500,
+        "status": "In Progress",
+        "created_at": "2023-09-14 14:30:00",
+        "updated_at": "2023-09-14 14:30:00"
+      }
+    }
+    ```
+
+- **Error Response:**
+  - **Status Code:** 400
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Bad Request",
+        "message": "Invalid request data."
+      }
+      ```
+
+  - **Status Code:** 401
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Unauthorized",
+        "message": "Authentication failed."
+      }
+      ```
+
+### Retrieve a specific savings goal
+
+**Description:** Retrieve a specific savings goal by its ID.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** GET
+  - **URL:** `/api/dashboard/tools/savings-goals/:goalId`
+  - **Body:** None
+
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "savingsGoal": {
+        "id": 1,
+        "userId": 1,
+        "goalName": "Vacation Fund",
+        "targetAmount": 5000,
+        "currentAmount": 2500,
+        "status": "In Progress",
+        "created_at": "2023-09-13 09:00:00",
+        "updated_at": "2023-09-13 09:00:00"
+      }
+    }
+    ```
+
+- **Error Response:**
+  - **Status Code:** 401
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Unauthorized",
+        "message": "Authentication failed."
+      }
+      ```
+
+  - **Status Code:** 404
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Not Found",
+        "message": "Savings goal not found."
+      }
+      ```
+
+### Update a specific savings goal
+
+**Description:** Update a specific savings goal.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** PUT
+  - **URL:** `/api/dashboard/tools/savings-goals/:goalId`
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "goalName": "Updated Vacation Fund",
+      "targetAmount": 6000,
+      "currentAmount": 3000,
+      "status": "In Progress"
+    }
+    ```
+
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "savingsGoal": {
+        "id": 1,
+        "userId": 1,
+        "goalName": "Updated Vacation Fund",
+        "targetAmount": 6000,
+        "currentAmount": 3000,
+        "status": "In Progress",
+        "created_at": "2023-09-13 09:00:00",
+        "updated_at": "2023-09-14 15:30:00"
+      }
+    }
+    ```
+
+- **Error Response:**
+  - **Status Code:** 401
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Unauthorized",
+        "message": "Authentication failed."
+      }
+      ```
+
+  - **Status Code:** 404
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Not Found",
+        "message": "Savings goal not found."
+      }
+      ```
+
+  - **Status Code:** 400
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Bad Request",
+        "message": "Invalid request data."
+      }
+      ```
+
+### Delete a specific savings goal
+
+**Description:** Delete a specific savings goal.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** DELETE
+  - **URL:** `/api/dashboard/tools/savings-goals/:goalId`
+
+- **Successful Response:**
+  - **Status Code:** 204 (No Content)
+
+- **Error Response:**
+  - **Status Code:** 401
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Unauthorized",
+        "message": "Authentication failed."
+      }
+      ```
+
+  - **Status Code:** 404
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Not Found",
+        "message": "Savings goal not found."
+      }
+      ```
 
 ### Reminders
-* `GET /api/dashboard/tools/reminders` - Retrieve a list of reminders
-* `POST /api/dashboard/tools/reminders` - Create a new reminder
-* `GET /api/dashboard/tools/reminders/:reminderId` - Retrieve a specific reminder
-* `PUT /api/dashboard/tools/reminders/:reminderId` - Update a specific reminder
-* `DELETE /api/dashboard/tools/reminders/:reminderId` - Delete a specific reminder
+### Retrieve a list of reminders
+
+**Description:** Retrieve a list of reminders for a user.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** GET
+  - **URL:** `/api/dashboard/tools/reminders`
+  - **Body:** None
+
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "reminders": [
+        {
+          "id": 1,
+          "userId": 1,
+          "billId": 1,
+          "savingsId": null,
+          "reminderDate": "2023-09-25",
+          "reminder": "Remember to pay your electricity bill",
+          "created_at": "2023-09-12 15:00:00",
+          "updated_at": "2023-09-12 15:00:00"
+        }
+      ]
+    }
+    ```
+
+- **Error Response:**
+  - **Status Code:** 401
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Unauthorized",
+        "message": "Authentication failed."
+      }
+      ```
+
+  - **Status Code:** 404
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Not Found",
+        "message": "No reminders found."
+      }
+      ```
+
+### Create a new savings reminder
+
+**Description:** Create a new savings reminder.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** POST
+  - **URL:** `/api/dashboard/tools/reminders`
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "userId": 1,
+      "savingsId": 2,
+      "reminderDate": "2023-09-25",
+      "reminder": "Remember to add $100 to your vacation fund."
+    }
+    ```
+
+- **Successful Response:**
+  - **Status Code:** 201 (Created)
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "reminder": {
+        "id": 3,
+        "userId": 1,
+        "billId": null,
+        "savingsId": 2,
+        "reminderDate": "2023-09-25",
+        "reminder": "Remember to add $100 to your vacation fund.",
+        "created_at": "2023-09-14 11:30:00",
+        "updated_at": "2023-09-14 11:30:00"
+      }
+    }
+    ```
+
+- **Error Response:**
+  - **Status Code:** 401
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Unauthorized",
+        "message": "Authentication failed."
+      }
+      ```
+
+  - **Status Code:** 400
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Bad Request",
+        "message": "Invalid request data."
+      }
+      ```
+
+### Retrieve a specific reminder
+
+**Description:** Retrieve a specific reminder by its ID.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** GET
+  - **URL:** `/api/dashboard/tools/reminders/:reminderId`
+  - **Body:** None
+
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "reminder": {
+        "id": 1,
+        "userId": 1,
+        "billId": null,
+        "savingsId": 2,
+        "reminderDate": "2023-09-25",
+        "reminder": "Remember to add $100 to your vacation fund.",
+        "created_at": "2023-09-12 15:00:00",
+        "updated_at": "2023-09-12 15:00:00"
+      }
+    }
+    ```
+
+- **Error Response:**
+  - **Status Code:** 401
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Unauthorized",
+        "message": "Authentication failed."
+      }
+      ```
+
+  - **Status Code:** 404
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Not Found",
+        "message": "Reminder not found."
+      }
+      ```
+
+### Update a specific bill reminder
+
+**Description:** Update a specific bill reminder.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** PUT
+  - **URL:** `/api/dashboard/tools/reminders/:reminderId`
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "billId": 1,
+      "savingsId": null,
+      "reminderDate": "2023-10-10",
+      "reminder": "Updated reminder: Pay your electricity bill on time."
+    }
+    ```
+
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "reminder": {
+        "id": 1,
+        "userId": 1,
+        "billId": 1,
+        "savingsId": null,
+        "reminderDate": "2023-10-10",
+        "reminder": "Updated reminder: Pay your electricity bill on time.",
+        "created_at": "2023-09-12 15:00:00",
+        "updated_at": "2023-09-14 10:30:00"
+      }
+    }
+    ```
+
+- **Error Response:**
+  - **Status Code:** 401
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Unauthorized",
+        "message": "Authentication failed."
+      }
+      ```
+
+  - **Status Code:** 404
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Not Found",
+        "message": "Reminder not found."
+      }
+      ```
+
+### Delete a specific reminder
+
+**Description:** Delete a specific reminder by its ID.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** DELETE
+  - **URL:** `/api/dashboard/tools/reminders/:reminderId`
+
+- **Successful Response:**
+  - **Status Code:** 204 (No Content)
+
+- **Error Response:**
+  - **Status Code:** 401
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Unauthorized",
+        "message": "Authentication failed."
+      }
+      ```
+
+  - **Status Code:** 404
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Not Found",
+        "message": "Reminder not found."
+      }
+      ```
 
 ## Security and Privacy
-* `GET /api/dashboard/account` - Retrieve the user's account information
-* `PUT /api/dashboard/account/password` - Change the user's password
-* `PUT /api/dashboard/account/info` - Update the user's account information
+### Retrieve the user's account information
+
+**Description:** Retrieve the user's account information.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** GET
+  - **URL:** `/api/dashboard/account`
+  - **Body:** None
+
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "user": {
+        "id": 1,
+        "firstName": "John",
+        "lastName": "Doe",
+        "email": "john.doe@example.com",
+        "username": "johndoe",
+        "created_at": "2023-09-10 08:00:00",
+        "updated_at": "2023-09-15 14:30:00"
+      }
+    }
+    ```
+
+- **Error Response:**
+  - **Status Code:** 401
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Unauthorized",
+        "message": "Authentication failed."
+      }
+      ```
+
+  - **Status Code:** 404
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Not Found",
+        "message": "User not found."
+      }
+      ```
+
+### Change the user's password
+
+**Description:** Change the user's password.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** PUT
+  - **URL:** `/api/dashboard/account/password`
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "currentPassword": "current_password_here",
+      "newPassword": "new_password_here"
+    }
+    ```
+
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:** (Updated user object)
+
+    ```json
+    {
+      "user": {
+        "id": 1,
+        "firstName": "John",
+        "lastName": "Doe",
+        "email": "john.doe@example.com",
+        "username": "johndoe",
+        "created_at": "2023-09-10 08:00:00",
+        "updated_at": "2023-09-20 10:45:00"
+      }
+    }
+    ```
+
+- **Error Response:**
+  - **Status Code:** 401
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Unauthorized",
+        "message": "Authentication failed."
+      }
+      ```
+
+  - **Status Code:** 400
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Bad Request",
+        "message": "Invalid current password."
+      }
+      ```
+
+### Update the user's account information
+
+**Description:** Update the user's account information.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** PUT
+  - **URL:** `/api/dashboard/account/info`
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "firstName": "new_first_name",
+      "lastName": "new_last_name",
+      "email": "new_email@example.com",
+      "username": "new_username"
+    }
+    ```
+
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:** (Updated user object)
+
+    ```json
+    {
+      "user": {
+        "id": 1,
+        "firstName": "new_first_name",
+        "lastName": "new_last_name",
+        "email": "new_email@example.com",
+        "username": "new_username",
+        "created_at": "2023-09-10 08:00:00",
+        "updated_at": "2023-09-20 10:45:00"
+      }
+    }
+    ```
+
+- **Error Response:**
+  - **Status Code:** 401
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Unauthorized",
+        "message": "Authentication failed."
+      }
+      ```
+
+  - **Status Code:** 400
+    - **Headers:**
+      - **Content-Type:** `application/json`
+    - **Body:**
+
+      ```json
+      {
+        "error": "Bad Request",
+        "message": "Invalid email format."
+      }
+      ```
