@@ -1,36 +1,5 @@
 ## USER AUTHENTICATION/AUTHORIZATION
 
-### Get all users
-
-**Description:** Returns information about all users in a dictionary.
-
-- **Require Authentication:** No
-
-- **Request:**
-  - **Method:** GET
-  - **URL:** `/users/`
-  - **Body:** None
-
-- **Successful Response when there is a logged-in user:**
-  - **Status Code:** 200
-  - **Headers:**
-    - **Content-Type:** `application/json`
-  - **Body:**
-
-    ```json
-    {
-      "users": [
-        {
-          "id": 1,
-          "firstName": "John",
-          "lastName": "Smith",
-          "email": "john.smith@gmail.com",
-          "username": "JohnSmith"
-        }
-      ]
-    }
-    ```
-
 ### Log In a User
 
 **Description:** Logs in a current user with valid credentials and returns the current user's information.
