@@ -221,15 +221,15 @@
     }
     ```
 
-## Retrieve a list of bills
+## Retrieve all bills
 
-**Description:** Retrieve a list of bills for a user.
+**Description:** Retrieve all bills for a user.
 
 - **Require Authentication:** Yes
 
 - **Request:**
   - **Method:** GET
-  - **URL:** `/api/dashboard/tools/bills`
+  - **URL:** `/api/users/current/bills`
   - **Body:** None
 
 - **Successful Response:**
@@ -290,7 +290,7 @@
 
 - **Request:**
   - **Method:** POST
-  - **URL:** `/api/dashboard/tools/bills`
+  - **URL:** `/api/bills`
   - **Headers:**
     - **Content-Type:** `application/json`
   - **Body:**
@@ -363,7 +363,7 @@
 
 - **Request:**
   - **Method:** GET
-  - **URL:** `/api/dashboard/tools/bills/:billId`
+  - **URL:** `/api/bills/:billId`
   - **Body:** None
 
 - **Successful Response:**
@@ -422,7 +422,7 @@
 
 - **Request:**
   - **Method:** PUT
-  - **URL:** `/api/dashboard/tools/bills/:billId`
+  - **URL:** `/api/bills/:billId`
   - **Headers:**
     - **Content-Type:** `application/json`
   - **Body:**
@@ -469,7 +469,7 @@
 
 - **Request:**
   - **Method:** DELETE
-  - **URL:** `/api/dashboard/tools/bills/:billId`
+  - **URL:** `/api/bills/:billId`
 
 - **Successful Response:**
   - **Status Code:** 204
@@ -501,15 +501,15 @@
     ```
 
 ### Budget
-### Retrieve the user's budget
+### Retrieve the user's budgets
 
-**Description:** Retrieve the user's budget.
+**Description:** Retrieve the user's budgets.
 
 - **Require Authentication:** Yes
 
 - **Request:**
   - **Method:** GET
-  - **URL:** `/api/dashboard/tools/budget`
+  - **URL:** `/api/users/current/budgets`
   - **Body:** None
 
 - **Successful Response:**
@@ -558,13 +558,13 @@
 
 ### Create a new budget category
 
-**Description:** Create a new budget category.
+**Description:** Create a new budget.
 
 - **Require Authentication:** Yes
 
 - **Request:**
   - **Method:** POST
-  - **URL:** `/api/dashboard/tools/budget/category`
+  - **URL:** `/api/budgets`
   - **Headers:**
     - **Content-Type:** `application/json`
   - **Body:**
@@ -572,7 +572,9 @@
     ```json
     {
       "userId": 1,
-      "categoryName": "Groceries"
+      "budgetName": "Groceries"
+      "budgetAmount": 300
+      "resetDate": "first of every month"
     }
     ```
 
@@ -584,10 +586,12 @@
 
     ```json
     {
-      "budgetCategory": {
+      "budget": {
         "id": 1,
-        "userId": 1,
-        "categoryName": "Groceries",
+        "userId": 1,        
+        "BudgetAmount": 300,
+        "BudgetName": "Groceries",
+        "resetDate": "first of every month"
         "created_at": "2023-09-14 11:00:00",
         "updated_at": "2023-09-14 11:00:00"
       }
@@ -627,14 +631,14 @@
 
 - **Request:**
   - **Method:** PUT
-  - **URL:** `/api/dashboard/tools/budget/category/:categoryId`
+  - **URL:** `/api/budgets/:budgetId`
   - **Headers:**
     - **Content-Type:** `application/json`
   - **Body:**
 
     ```json
     {
-      "categoryName": "Updated Groceries"
+      "budgetName": "Updated Groceries"
     }
     ```
 
@@ -644,14 +648,16 @@
     - **Content-Type:** `application/json`
   - **Body:**
 
-    ```json
+ ```json
     {
-      "budgetCategory": {
+      "budget": {
         "id": 1,
-        "userId": 1,
-        "categoryName": "Updated Groceries",
+        "userId": 1,        
+        "BudgetAmount": 300,
+        "BudgetName": "Update Groceries",
+        "resetDate": "first of every month"
         "created_at": "2023-09-14 11:00:00",
-        "updated_at": "2023-09-15 14:30:00"
+        "updated_at": "2023-09-14 11:00:00"
       }
     }
     ```
@@ -689,7 +695,7 @@
     ```json
     {
       "error": "Not Found",
-      "message": "Budget category not found."
+      "message": "Budget not found."
     }
     ```
 
@@ -701,7 +707,7 @@
 
 - **Request:**
   - **Method:** DELETE
-  - **URL:** `/api/dashboard/tools/budget/category/:categoryId`
+  - **URL:** `/api/budgets/:budgetId`
 
 - **Successful Response:**
   - **Status Code:** 204
@@ -735,13 +741,13 @@
 ### Savings Goals
 ### Retrieve a list of savings goals
 
-**Description:** Retrieve a list of savings goals.
+**Description:** Retrieve all savings goals.
 
 - **Require Authentication:** Yes
 
 - **Request:**
   - **Method:** GET
-  - **URL:** `/api/dashboard/tools/savings-goals`
+  - **URL:** `/api/users/current/savings-goals`
   - **Body:** None
 
 - **Successful Response:**
@@ -800,7 +806,7 @@
 
 - **Request:**
   - **Method:** POST
-  - **URL:** `/api/dashboard/tools/savings-goals`
+  - **URL:** `/api/savings-goal`
   - **Headers:**
     - **Content-Type:** `application/json`
   - **Body:**
@@ -869,7 +875,7 @@
 
 - **Request:**
   - **Method:** GET
-  - **URL:** `/api/dashboard/tools/savings-goals/:goalId`
+  - **URL:** `/api/savings-goal/:goalId`
   - **Body:** None
 
 - **Successful Response:**
@@ -926,7 +932,7 @@
 
 - **Request:**
   - **Method:** PUT
-  - **URL:** `/api/dashboard/tools/savings-goals/:goalId`
+  - **URL:** `/api/savings-goal/:goalId`
   - **Headers:**
     - **Content-Type:** `application/json`
   - **Body:**
@@ -1006,7 +1012,7 @@
 
 - **Request:**
   - **Method:** DELETE
-  - **URL:** `/api/dashboard/tools/savings-goals/:goalId`
+  - **URL:** `/api/savings-goal/:goalId`
 
 - **Successful Response:**
   - **Status Code:** 204 (No Content)
@@ -1037,7 +1043,7 @@
       ```
 
 ### Reminders
-### Retrieve a list of reminders
+### Retrieve all reminders
 
 **Description:** Retrieve a list of reminders for a user.
 
@@ -1045,7 +1051,7 @@
 
 - **Request:**
   - **Method:** GET
-  - **URL:** `/api/dashboard/tools/reminders`
+  - **URL:** `/api/users/current/reminders`
   - **Body:** None
 
 - **Successful Response:**
@@ -1104,7 +1110,7 @@
 
 - **Request:**
   - **Method:** POST
-  - **URL:** `/api/dashboard/tools/reminders`
+  - **URL:** `/api/reminders`
   - **Headers:**
     - **Content-Type:** `application/json`
   - **Body:**
@@ -1172,7 +1178,7 @@
 
 - **Request:**
   - **Method:** GET
-  - **URL:** `/api/dashboard/tools/reminders/:reminderId`
+  - **URL:** `/api/reminders/:reminderId`
   - **Body:** None
 
 - **Successful Response:**
@@ -1229,7 +1235,7 @@
 
 - **Request:**
   - **Method:** PUT
-  - **URL:** `/api/dashboard/tools/reminders/:reminderId`
+  - **URL:** `/api/reminders/:reminderId`
   - **Headers:**
     - **Content-Type:** `application/json`
   - **Body:**
@@ -1297,7 +1303,7 @@
 
 - **Request:**
   - **Method:** DELETE
-  - **URL:** `/api/dashboard/tools/reminders/:reminderId`
+  - **URL:** `/api/reminders/:reminderId`
 
 - **Successful Response:**
   - **Status Code:** 204 (No Content)
@@ -1336,7 +1342,7 @@
 
 - **Request:**
   - **Method:** GET
-  - **URL:** `/api/dashboard/account`
+  - **URL:** `/api/users/current/account`
   - **Body:** None
 
 - **Successful Response:**
@@ -1392,15 +1398,14 @@
 
 - **Request:**
   - **Method:** PUT
-  - **URL:** `/api/dashboard/account/password`
+  - **URL:** `/api/users/current/account/password`
   - **Headers:**
     - **Content-Type:** `application/json`
   - **Body:**
 
     ```json
     {
-      "currentPassword": "current_password_here",
-      "newPassword": "new_password_here"
+      "hashPass": "updated_password_here",
     }
     ```
 
@@ -1457,16 +1462,13 @@
 
 - **Request:**
   - **Method:** PUT
-  - **URL:** `/api/dashboard/account/info`
+  - **URL:** `/api/users/current/username`
   - **Headers:**
     - **Content-Type:** `application/json`
   - **Body:**
 
     ```json
     {
-      "firstName": "new_first_name",
-      "lastName": "new_last_name",
-      "email": "new_email@example.com",
       "username": "new_username"
     }
     ```
@@ -1512,6 +1514,6 @@
       ```json
       {
         "error": "Bad Request",
-        "message": "Invalid email format."
+        "message": "Invalid username."
       }
       ```
