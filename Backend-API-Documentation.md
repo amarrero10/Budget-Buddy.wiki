@@ -156,13 +156,194 @@
     }
     ```
 
-## Personal Finance Tools
-* `GET /api/dashboard/tools` - Retrieve the list of available personal finance tools
+## Retrieve the list of available personal finance tools
 
-### Bills
-* `GET /api/dashboard/tools/bills` - Retrieve a list of bills
-* `POST /api/dashboard/tools/bills` - Create a new bill
-* `GET /api/dashboard/tools/bills/:billId` - Retrieve a specific bill
+**Description:** Retrieves the list of available personal finance tools for a user.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** GET
+  - **URL:** `/api/dashboard/tools`
+  - **Body:** None
+
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "tools": {
+        "bills": [
+          {
+            "id": 1,
+            "userId": 1,
+            "billName": "Electricity Bill",
+            "paymentLink": "https://example.com/pay",
+            "dueDate": "2023-09-30",
+            "billAmount": 100,
+            "categoryId": 2,
+            "budgetId": 1,
+            "created_at": "2023-09-10 10:00:00",
+            "updated_at": "2023-09-10 10:00:00"
+          }
+        ],
+        "budgets": [
+          {
+            "id": 1,
+            "userId": 1,
+            "budgetAmount": 2000,
+            "resetDate": "2023-10-01",
+            "created_at": "2023-09-11 12:00:00",
+            "updated_at": "2023-09-11 12:00:00"
+          }
+        ],
+        "reminders": [
+          {
+            "id": 1,
+            "userId": 1,
+            "billId": 1,
+            "reminderDate": "2023-09-25",
+            "reminder": "Remember to pay your electricity bill",
+            "created_at": "2023-09-12 15:00:00",
+            "updated_at": "2023-09-12 15:00:00"
+          }
+        ],
+        "savingsGoals": [
+          {
+            "id": 1,
+            "userId": 1,
+            "goalName": "Vacation Fund",
+            "targetAmount": 5000,
+            "currentAmount": 2500,
+            "status": "In Progress",
+            "created_at": "2023-09-13 09:00:00",
+            "updated_at": "2023-09-13 09:00:00"
+          }
+        ]
+      }
+    }
+    ```
+
+## Retrieve a list of bills
+
+**Description:** Retrieve a list of bills for a user.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** GET
+  - **URL:** `/api/dashboard/tools/bills`
+  - **Body:** None
+
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "bills": [
+        {
+          "id": 1,
+          "userId": 1,
+          "billName": "Electricity Bill",
+          "paymentLink": "https://example.com/pay",
+          "dueDate": "2023-09-30",
+          "billAmount": 100,
+          "categoryId": 2,
+          "budgetId": 1,
+          "created_at": "2023-09-10 10:00:00",
+          "updated_at": "2023-09-10 10:00:00"
+        }
+      ]
+    }
+    ```
+
+## Create a new bill
+
+**Description:** Create a new bill.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** POST
+  - **URL:** `/api/dashboard/tools/bills`
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "userId": 1,
+      "billName": "Water Bill",
+      "paymentLink": "https://example.com/pay",
+      "dueDate": "2023-10-15",
+      "billAmount": 75,
+      "categoryId": 1,
+      "budgetId": 2
+    }
+    ```
+
+- **Successful Response:**
+  - **Status Code:** 201
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "bill": {
+        "id": 3,
+        "userId": 1,
+        "billName": "Water Bill",
+        "paymentLink": "https://example.com/pay",
+        "dueDate": "2023-10-15",
+        "billAmount": 75,
+        "categoryId": 1,
+        "budgetId": 2,
+        "created_at": "2023-09-14 11:00:00",
+        "updated_at": "2023-09-14 11:00:00"
+      }
+    }
+    ```
+
+## Retrieve a specific bill
+
+**Description:** Retrieve a specific bill by its ID.
+
+- **Require Authentication:** Yes
+
+- **Request:**
+  - **Method:** GET
+  - **URL:** `/api/dashboard/tools/bills/:billId`
+  - **Body:** None
+
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Headers:**
+    - **Content-Type:** `application/json`
+  - **Body:**
+
+    ```json
+    {
+      "bill": {
+        "id": 1,
+        "userId": 1,
+        "billName": "Electricity Bill",
+        "paymentLink": "https://example.com/pay",
+        "dueDate": "2023-09-30",
+        "billAmount": 100,
+        "categoryId": 2,
+        "budgetId": 1,
+        "created_at": "2023-09-10 10:00:00",
+        "updated_at": "2023-09-10 10:00:00"
+      }
+    }
+    ```
 * `PUT /api/dashboard/tools/bills/:billId` - Update a specific bill
 * `DELETE /api/dashboard/tools/bills/:billId` - Delete a specific bill
 
