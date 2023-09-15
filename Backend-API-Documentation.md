@@ -8,7 +8,7 @@
 
 - **Request:**
   - **Method:** POST
-  - **URL:** `/api/login`
+  - **URL:** `/api/session`
   - **Headers:**
     - **Content-Type:** `application/json`
   - **Body:**
@@ -58,7 +58,7 @@
 
 - **Request:**
   - **Method:** POST
-  - **URL:** `/api/signup`
+  - **URL:** `/api/users/signup`
   - **Headers:**
     - **Content-Type:** `application/json`
   - **Body:**
@@ -111,7 +111,7 @@
 
 - **Request:**
   - **Method:** POST
-  - **URL:** `/api/logout`
+  - **URL:** `/api/session`
 
 - **Successful Response:**
   - **Status Code:** 200
