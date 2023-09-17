@@ -8,7 +8,7 @@
 
 - **Request:**
   - **Method:** POST
-  - **URL:** `/api/session`
+  - **URL:** `/api/session/`
   - **Headers:**
     - **Content-Type:** `application/json`
   - **Body:**
@@ -111,7 +111,7 @@
 
 - **Request:**
   - **Method:** POST
-  - **URL:** `/api/session`
+  - **URL:** `/api/session/`
 
 - **Successful Response:**
   - **Status Code:** 200
