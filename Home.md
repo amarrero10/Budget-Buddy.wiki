@@ -1,5 +1,7 @@
 Welcome to the Budget-Buddy wiki!
 
+https://budgetbuddy-othz.onrender.com/
+
 [Database Schema](https://github.com/amarrero10/Budget-Buddy/wiki/Database-Schema)
 
 [Wire Frame](https://github.com/amarrero10/Budget-Buddy/wiki/Wire-Frame)
