@@ -1,6 +1,6 @@
 Welcome to the Budget-Buddy wiki!
 
-https://budgetbuddy-othz.onrender.com/
+Live Link: https://budgetbuddy-othz.onrender.com/
 
 [Database Schema](https://github.com/amarrero10/Budget-Buddy/wiki/Database-Schema)
 
