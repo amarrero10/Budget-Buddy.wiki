@@ -351,7 +351,7 @@
 
 - **Request:**
   - **Method:** PUT
-  - **URL:** `/api/bills/:billId`
+  - **URL:** `/api/bills/update-bill/:billId`
   - **Headers:**
     - **Content-Type:** `application/json`
   - **Body:**
