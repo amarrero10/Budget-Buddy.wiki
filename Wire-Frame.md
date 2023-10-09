@@ -1,7 +1,8 @@
 
-![Landing-Page](https://github.com/amarrero10/Budget-Buddy/assets/79298692/29848de6-1f55-4be7-bb9e-c111013228e2)
+
+![Landing-Page](https://github.com/amarrero10/Budget-Buddy/assets/79298692/13cf524b-234e-4590-90a0-eaa82050617f)
 ![Log-in](https://github.com/amarrero10/Budget-Buddy/assets/79298692/cddb582a-0025-4188-877d-549d5706c41f)
-![Sign-up](https://github.com/amarrero10/Budget-Buddy/assets/79298692/2d2c828f-99fb-44db-b978-a4af3a02505e)
+![sign-up](https://github.com/amarrero10/Budget-Buddy/assets/79298692/bc109e07-fda7-4d34-afd7-b6802d343090)
 ![Dashboard](https://github.com/amarrero10/Budget-Buddy/assets/79298692/4f53b74e-f1c4-4262-9dc8-99e2bf32885c)
 ![Bill-page](https://github.com/amarrero10/Budget-Buddy/assets/79298692/2e3e9b7f-a0c0-48d8-ae90-cf32690c3b99)
 ![Add-Bill-Modal](https://github.com/amarrero10/Budget-Buddy/assets/79298692/0df63721-df58-42f2-aa46-be20de18a790)
